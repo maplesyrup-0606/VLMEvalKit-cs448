@@ -2856,6 +2856,13 @@ for _sfx, _path in _ELVIS_CP.items():
         vlm.Qwen3VLChat, model_path=_path, use_custom_prompt=True, use_vllm=True,
         max_new_tokens=200, temperature=0.0, repetition_penalty=1.0,
         presence_penalty=1.5, top_p=0.8, top_k=20, max_pixels=224 * 224)
+    # Long answers: same as -t0p-cp but a 16384-token cap (the same cap as the -t0p keys above), for benchmarks whose
+    # prompt asks for reasoning before the answer (e.g. VisuLogic: "...step-by-step... Answer: \boxed{X}"; with the
+    # 200-token cap ~100% were cut off). Key ...-t0p-long.
+    qwen3vl_series[f"Qwen3-VL-4B-Instruct{_sfx}-t0p-long"] = partial(
+        vlm.Qwen3VLChat, model_path=_path, use_custom_prompt=True, use_vllm=True,
+        max_new_tokens=16384, temperature=0.0, repetition_penalty=1.0,
+        presence_penalty=1.5, top_p=0.8, top_k=20)
     # Seed runs: same as -t07-cp but with vLLM seed s (keys ...-t07-cp-s0 .. -s9), to measure decoding spread.
     for _seed in range(10):
         qwen3vl_series[f"Qwen3-VL-4B-Instruct{_sfx}-t07-cp-s{_seed}"] = partial(
