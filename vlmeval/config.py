@@ -2845,7 +2845,8 @@ _ELVIS_CP = {"": "Qwen/Qwen3-VL-4B-Instruct",
                 for m in ["continuity-llm", "continuity-both", "all-llm", "all-both",
                           "continuity-vit", "continuity-vit-both", "all-vit", "all-vit-both",
                           # single-principle LLM-side runs (same v3 scheme as continuity)
-                          "proximity-llm", "similarity-llm", "closure-llm", "symmetry-llm"]}}
+                          "proximity-llm", "similarity-llm", "closure-llm", "symmetry-llm",
+                          "proximity-both", "closure-both"]}}
 for _sfx, _path in _ELVIS_CP.items():
     for _tag, _temp in [("t0p-cp", 0.0), ("t07-cp", 0.7)]:
         qwen3vl_series[f"Qwen3-VL-4B-Instruct{_sfx}-{_tag}"] = partial(
